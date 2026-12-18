@@ -1,0 +1,44 @@
+{
+  "name": "r5",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "functions",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build -w shared && npm run build -w functions && concurrently -k -n emu,fn,web -c blue,magenta,green \"npm:emulators\" \"npm run watch -w functions\" \"npm run dev -w web\"",
+    "dev:cloud": "npm run build -w shared && npm run dev -w web -- --mode cloud",
+    "emulators": "firebase emulators:start --project demo-r5",
+    "build": "npm run build -w shared && npm run build -w functions && npm run build -w web",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint .",
+    "test": "npm run test -w shared -w web",
+    "test:rules": "firebase emulators:exec --project demo-r5 --only firestore \"vitest run --root tests/rules\"",
+    "seed:generate": "npm run build -w shared && tsx seed/generate.ts",
+    "seed": "npm run build -w shared && tsx seed/load.ts",
+    "deploy:rules": "firebase deploy --project prod --only firestore:rules,firestore:indexes",
+    "deploy:hosting": "npm run build -w shared && npm run build -w web -- --mode cloud && firebase deploy --project prod --only hosting"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "firebase": "^12.19.0",
+    "firebase-admin": "^14.7.0",
+    "firebase-tools": "^16.0.1",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "demo-r5",
+    "prod": "r5-app-3b1f2"
+  }
+}

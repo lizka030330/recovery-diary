@@ -1,0 +1,239 @@
+{
+  "description": "Синтетичні дані чек-іну для налаштування і перевірки формули «Рівня готовності». Шкали 0–10: pain 0 = болю немає; sleep/energy/mood 10 = найкраще.",
+  "calibration": [
+    {
+      "id": "К1",
+      "pain": 1,
+      "sleep": 8,
+      "energy": 8,
+      "mood": 8
+    },
+    {
+      "id": "К2",
+      "pain": 3,
+      "sleep": 6,
+      "energy": 6,
+      "mood": 7
+    },
+    {
+      "id": "К3",
+      "pain": 5,
+      "sleep": 5,
+      "energy": 5,
+      "mood": 5
+    },
+    {
+      "id": "К4",
+      "pain": 2,
+      "sleep": 3,
+      "energy": 4,
+      "mood": 6
+    },
+    {
+      "id": "К5",
+      "pain": 7,
+      "sleep": 7,
+      "energy": 7,
+      "mood": 7
+    },
+    {
+      "id": "К6",
+      "pain": 4,
+      "sleep": 8,
+      "energy": 3,
+      "mood": 5
+    },
+    {
+      "id": "К7",
+      "pain": 6,
+      "sleep": 4,
+      "energy": 4,
+      "mood": 3
+    },
+    {
+      "id": "К8",
+      "pain": 2,
+      "sleep": 7,
+      "energy": 7,
+      "mood": 2
+    },
+    {
+      "id": "К9",
+      "pain": 8,
+      "sleep": 3,
+      "energy": 2,
+      "mood": 3
+    },
+    {
+      "id": "К10",
+      "pain": 0,
+      "sleep": 5,
+      "energy": 6,
+      "mood": 5
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "С1",
+      "pain": 0,
+      "sleep": 9,
+      "energy": 9,
+      "mood": 8
+    },
+    {
+      "id": "С2",
+      "pain": 1,
+      "sleep": 7,
+      "energy": 8,
+      "mood": 9
+    },
+    {
+      "id": "С3",
+      "pain": 2,
+      "sleep": 9,
+      "energy": 7,
+      "mood": 8
+    },
+    {
+      "id": "С4",
+      "pain": 1,
+      "sleep": 8,
+      "energy": 9,
+      "mood": 7
+    },
+    {
+      "id": "С5",
+      "pain": 9,
+      "sleep": 2,
+      "energy": 2,
+      "mood": 3
+    },
+    {
+      "id": "С6",
+      "pain": 8,
+      "sleep": 1,
+      "energy": 3,
+      "mood": 2
+    },
+    {
+      "id": "С7",
+      "pain": 7,
+      "sleep": 3,
+      "energy": 2,
+      "mood": 2
+    },
+    {
+      "id": "С8",
+      "pain": 10,
+      "sleep": 4,
+      "energy": 3,
+      "mood": 4
+    },
+    {
+      "id": "С9",
+      "pain": 3,
+      "sleep": 6,
+      "energy": 5,
+      "mood": 6
+    },
+    {
+      "id": "С10",
+      "pain": 4,
+      "sleep": 7,
+      "energy": 6,
+      "mood": 7
+    },
+    {
+      "id": "С11",
+      "pain": 3,
+      "sleep": 5,
+      "energy": 6,
+      "mood": 4
+    },
+    {
+      "id": "С12",
+      "pain": 5,
+      "sleep": 6,
+      "energy": 6,
+      "mood": 6
+    },
+    {
+      "id": "С13",
+      "pain": 4,
+      "sleep": 4,
+      "energy": 5,
+      "mood": 5
+    },
+    {
+      "id": "С14",
+      "pain": 2,
+      "sleep": 5,
+      "energy": 4,
+      "mood": 5
+    },
+    {
+      "id": "С15",
+      "pain": 8,
+      "sleep": 9,
+      "energy": 9,
+      "mood": 9
+    },
+    {
+      "id": "С16",
+      "pain": 6,
+      "sleep": 8,
+      "energy": 8,
+      "mood": 8
+    },
+    {
+      "id": "С17",
+      "pain": 1,
+      "sleep": 2,
+      "energy": 7,
+      "mood": 8
+    },
+    {
+      "id": "С18",
+      "pain": 2,
+      "sleep": 8,
+      "energy": 2,
+      "mood": 7
+    },
+    {
+      "id": "С19",
+      "pain": 1,
+      "sleep": 8,
+      "energy": 8,
+      "mood": 1
+    },
+    {
+      "id": "С20",
+      "pain": 5,
+      "sleep": 9,
+      "energy": 3,
+      "mood": 9
+    }
+  ],
+  "expertFormOrder": [
+    "С9",
+    "С15",
+    "С1",
+    "С5",
+    "С12",
+    "С17",
+    "С3",
+    "С11",
+    "С19",
+    "С7",
+    "С14",
+    "С2",
+    "С18",
+    "С6",
+    "С10",
+    "С16",
+    "С4",
+    "С20",
+    "С13",
+    "С8"
+  ]
+}
