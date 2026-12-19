@@ -1,0 +1,102 @@
+/* Базові стилі каркаса. Палітра Р5: фон #F7F5F0, основний #172D72, акцент #AEE1B7. */
+:root {
+  --bg: #f7f5f0;
+  --navy: #172d72;
+  --mint: #aee1b7;
+  --text: #1c1f2a;
+  --muted: #6b7080;
+  --card: #ffffff;
+  --zone-green: #2e9e5b;
+  --zone-yellow: #e0a800;
+  --zone-red: #d64545;
+  --radius: 14px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; }
+h1 { color: var(--navy); margin: 0 0 8px; }
+.app { min-height: 100dvh; display: flex; flex-direction: column; }
+.screen { flex: 1; padding: 20px 16px 88px; max-width: 640px; width: 100%; margin: 0 auto; }
+.narrow { max-width: 420px; display: flex; flex-direction: column; gap: 12px; padding-top: 48px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.center { text-align: center; padding-top: 40vh; }
+.muted { color: var(--muted); }
+.error { color: var(--zone-red); }
+.placeholder { border: 2px dashed #cfd3dc; border-radius: var(--radius); padding: 16px; color: var(--muted); }
+.card { background: var(--card); border-radius: var(--radius); padding: 16px; border-left: 8px solid var(--muted); }
+.card.zone-green { border-color: var(--zone-green); }
+.card.zone-yellow { border-color: var(--zone-yellow); }
+.card.zone-red { border-color: var(--zone-red); }
+.big { font-size: 48px; font-weight: 700; color: var(--navy); }
+.list { padding-left: 18px; }
+input[type='email'], input[type='password'] { padding: 12px; border: 1px solid #cfd3dc; border-radius: 10px; font-size: 16px; }
+button { padding: 12px 16px; border-radius: 10px; border: 1px solid var(--navy); background: #fff; color: var(--navy); font-size: 16px; cursor: pointer; }
+button.primary { background: var(--navy); color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.link { border: none; background: none; text-decoration: underline; padding: 4px; }
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around;
+  background: #fff; border-top: 1px solid #e3e5ea; padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+}
+.tab { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 10px; font-size: 14px; }
+.tab.active { color: var(--navy); background: var(--mint); font-weight: 600; }
+
+/* ---------- вхід, реєстрація, згода ---------- */
+.auth { gap: 14px; padding-top: 32px; }
+.auth-logo { border-radius: 16px; align-self: flex-start; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 15px; color: var(--muted); }
+.field input, .password input {
+  width: 100%; padding: 14px; border: 1px solid #cfd3dc; border-radius: 12px; font-size: 17px; background: #fff;
+}
+.field input:focus, .password input:focus { outline: 3px solid var(--mint); border-color: var(--navy); }
+.password { position: relative; }
+.password input { padding-right: 104px; }
+.password .ghost {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  border: none; background: none; font-size: 15px; padding: 8px 10px;
+}
+button, .button { min-height: 52px; }
+.button {
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+  padding: 12px 16px; border-radius: 10px; border: 1px solid var(--navy); color: var(--navy); background: #fff;
+}
+.button.primary { background: var(--navy); color: #fff; }
+button.google { display: flex; gap: 10px; align-items: center; justify-content: center; border-color: #cfd3dc; color: var(--text); }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #dcdfe6; }
+.small-link { font-size: 15px; color: var(--navy); }
+.small { font-size: 14px; }
+.center-text { text-align: center; }
+.error { background: #fdecec; border-radius: 10px; padding: 10px 12px; margin: 0; }
+.onboarding .card p { margin: 0 0 10px; line-height: 1.45; }
+.onboarding .card { border-left-color: var(--navy); }
+.consent { display: flex; gap: 12px; align-items: flex-start; line-height: 1.45; cursor: pointer; }
+.consent input { width: 24px; height: 24px; flex: none; margin-top: 2px; accent-color: var(--navy); }
+.privacy .back { padding-left: 0; }
+.table-wrap { overflow-x: auto; }
+.privacy table { border-collapse: collapse; width: 100%; background: #fff; border-radius: var(--radius); font-size: 14px; }
+.privacy th, .privacy td { text-align: left; padding: 8px; border-bottom: 1px solid #eceef2; vertical-align: top; }
+.privacy th { color: var(--muted); font-weight: 600; }
+a { color: var(--navy); }
+
+/* Вхід за номером телефону */
+.field > span { font-size: 15px; color: var(--muted); }
+.code-input { font-size: 26px !important; letter-spacing: 0.35em; text-align: center; font-variant-numeric: tabular-nums; }
+.row-between { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.link-button { background: none; border: none; padding: 4px 0; min-height: 0; color: var(--navy); font-size: 15px; text-decoration: underline; cursor: pointer; }
+.link-button:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+a.button.phone { display: flex; gap: 10px; align-items: center; justify-content: center; }
+
+/* Системні плашки PWA */
+.sys-banner { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 10px 16px; padding-top: max(10px, env(safe-area-inset-top)); font-size: 15px; }
+.sys-banner.offline { background: #fff4d6; color: #5c4400; }
+.sys-banner.update { background: var(--navy); color: #fff; }
+.sys-actions { display: flex; gap: 12px; align-items: center; }
+.sys-primary { background: var(--mint); color: var(--navy); border: none; border-radius: 10px; padding: 8px 16px; font-weight: 600; min-height: 0; }
+.link-button.light { color: #fff; }
+.stack-sm { display: flex; flex-direction: column; gap: 8px; }
+.stack-sm p { margin: 0; }
