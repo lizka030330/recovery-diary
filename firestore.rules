@@ -58,16 +58,22 @@ service cloud.firestore {
         && d.keys().hasAll(['name', 'sets', 'amount', 'unit', 'slots', 'days',
                             'archived', 'archivedAt', 'createdAt', 'updatedAt'])
         && d.name is string && d.name.size() >= 1 && d.name.size() <= 80
+        && d.name.matches('.*\\S.*')
         && d.sets is int && d.sets >= 1 && d.sets <= 20
         && d.amount is int && d.amount >= 1 && d.amount <= 999
         && d.unit in ['reps', 'sec', 'min']
-        && d.slots is list && d.slots.size() >= 1
+        && d.slots is list && d.slots.size() >= 1 && d.slots.size() <= 2
         && d.slots.hasOnly(['any', 'morning', 'evening'])
-        && d.days is list && d.days.size() >= 1 && d.days.hasOnly([1, 2, 3, 4, 5, 6, 7])
+        && d.slots.toSet().size() == d.slots.size()
+        && (!d.slots.hasAny(['any']) || d.slots.size() == 1)
+        && d.days is list && d.days.size() >= 1 && d.days.size() <= 7
+        && d.days.hasOnly([1, 2, 3, 4, 5, 6, 7])
+        && d.days.toSet().size() == d.days.size()
         && (!('note' in d) || (d.note is string && d.note.size() <= 500))
-        && (!('videoUrl' in d) || (d.videoUrl is string && d.videoUrl.matches('^https://.{1,490}$')))
+        && (!('videoUrl' in d) || (d.videoUrl is string && d.videoUrl.matches('^https://[^\\s]{1,492}$')))
         && d.archived is bool
-        && (d.archivedAt == null || d.archivedAt is timestamp)
+        && ((d.archived == false && d.archivedAt == null)
+            || (d.archived == true && d.archivedAt is timestamp))
         && d.updatedAt == request.time;
     }
 

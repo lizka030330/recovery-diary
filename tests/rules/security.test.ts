@@ -233,6 +233,41 @@ describe('Додаткові перевірки моделі даних', () => 
     await assertFails(updateDoc(ref, { createdAt: serverTimestamp(), updatedAt: serverTimestamp() }));
   });
 
+  it('вправа: назва не з самих пробілів, час і дні без повторів', async () => {
+    const ref = doc(as(OWNER), `users/${OWNER}/exercises/w`);
+    await assertFails(setDoc(ref, newExercise({ name: '   ' })));
+    await assertFails(setDoc(ref, newExercise({ slots: ['any', 'morning'] })));
+    await assertFails(setDoc(ref, newExercise({ slots: ['morning', 'morning'] })));
+    await assertFails(setDoc(ref, newExercise({ days: [1, 1] })));
+    await assertFails(setDoc(ref, newExercise({ videoUrl: 'https://youtu.be/a b' })));
+    await assertFails(setDoc(ref, newExercise({ note: null })));
+    await assertFails(setDoc(ref, newExercise({ extra: 1 })));
+    await assertSucceeds(setDoc(ref, newExercise({ slots: ['evening'], days: [6, 7] })));
+  });
+
+  it('вправа: архів узгоджений з датою прибирання, повернення дозволене', async () => {
+    const ref = doc(as(OWNER), `users/${OWNER}/exercises/ex1`);
+    await assertFails(updateDoc(ref, { archived: true, archivedAt: null, updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref, { archived: false, archivedAt: serverTimestamp(), updatedAt: serverTimestamp() }));
+    await assertSucceeds(
+      updateDoc(ref, { archived: true, archivedAt: serverTimestamp(), updatedAt: serverTimestamp() }),
+    );
+    await assertSucceeds(updateDoc(ref, { archived: false, archivedAt: null, updatedAt: serverTimestamp() }));
+  });
+
+  it('вправа: інший користувач не прибирає і не змінює чужу вправу', async () => {
+    const ref = doc(as(OTHER), `users/${OWNER}/exercises/ex1`);
+    await assertFails(updateDoc(ref, { archived: true, archivedAt: serverTimestamp(), updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref, { name: 'Чуже', updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(doc(as(OTHER), `users/${OWNER}/exercises/new`), newExercise()));
+  });
+
+  it('вправа: оновлення без нової мітки часу відхиляється', async () => {
+    const ref = doc(as(OWNER), `users/${OWNER}/exercises/ex1`);
+    await assertFails(updateDoc(ref, { name: 'Інша назва' }));
+    await assertSucceeds(updateDoc(ref, { name: 'Інша назва', updatedAt: serverTimestamp() }));
+  });
+
   it('чек-ін не видаляється клієнтом', async () => {
     await assertFails(deleteDoc(doc(as(OWNER), `users/${OWNER}/checkins/${DAY}`)));
   });

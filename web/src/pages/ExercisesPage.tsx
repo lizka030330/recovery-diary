@@ -1,7 +1,6 @@
-import { collection, orderBy, query, where } from 'firebase/firestore';
-import { paths, type Exercise } from '@r5/shared';
+import { type Exercise } from '@r5/shared';
 import { useAuth } from '../app/auth';
-import { db } from '../lib/firebase';
+import { activeExercisesQuery } from '../lib/data/exercises';
 import { useQueryData } from '../lib/hooks';
 import { Loading } from '../features/pwa/Loading';
 import { usePageTitle } from '../lib/usePageTitle';
@@ -10,9 +9,7 @@ import { usePageTitle } from '../lib/usePageTitle';
 export function ExercisesPage() {
   usePageTitle('Вправи');
   const { user } = useAuth();
-  const q = user
-    ? query(collection(db, paths.exercises(user.uid)), where('archived', '==', false), orderBy('createdAt'))
-    : null;
+  const q = user ? activeExercisesQuery(user.uid) : null;
   const { data, loading } = useQueryData<Exercise<unknown>>(q, user?.uid ?? '');
 
   return (
