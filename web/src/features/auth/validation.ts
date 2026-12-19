@@ -11,3 +11,12 @@ export function validateRegistration(email: string, password: string, confirm: s
   if (password !== confirm) return 'Паролі не збігаються.';
   return null;
 }
+
+/** Перевірка форми зміни пароля. */
+export function validatePasswordChange(current: string, next: string, confirm: string): string | null {
+  if (!current) return 'Введи поточний пароль.';
+  if (next.length < PASSWORD_MIN) return `Новий пароль має містити щонайменше ${PASSWORD_MIN} символів.`;
+  if (next === current) return 'Новий пароль має відрізнятися від поточного.';
+  if (next !== confirm) return 'Паролі не збігаються.';
+  return null;
+}

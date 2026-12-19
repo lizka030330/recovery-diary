@@ -14,6 +14,8 @@ import { MorePage } from '../pages/MorePage';
 import { ViewerPage } from '../pages/ViewerPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { ErrorPage } from '../pages/ErrorPage';
+import { PasswordPage } from '../pages/PasswordPage';
+import { AboutPage } from '../pages/AboutPage';
 
 /** Маршрути з документа «Архітектура і стек», розділ 3. */
 export const router = createBrowserRouter([
@@ -45,6 +47,8 @@ export const router = createBrowserRouter([
           { path: 'exercises', element: <ExercisesPage /> },
           { path: 'progress', element: <ProgressPage /> },
           { path: 'more', element: <MorePage /> },
+          { path: 'more/password', element: <PasswordPage /> },
+          { path: 'more/about', element: <AboutPage /> },
         ],
       },
       { path: '/v/:token', element: <ViewerPage /> },

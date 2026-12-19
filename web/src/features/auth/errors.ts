@@ -16,6 +16,7 @@ const MESSAGES: Record<string, string> = {
   'auth/account-exists-with-different-credential':
     'Ця пошта вже зареєстрована іншим способом. Увійди тим способом, який обрано під час реєстрації.',
   'auth/operation-not-allowed': 'Цей спосіб входу поки вимкнено.',
+  'auth/requires-recent-login': 'З міркувань безпеки увійди ще раз і повтори зміну пароля.',
   'auth/internal-error': 'Щось пішло не так. Спробуй ще раз.',
   'auth/invalid-phone-number': 'Перевір номер телефону — схоже, в ньому помилка.',
   'auth/missing-phone-number': 'Введи номер телефону.',
