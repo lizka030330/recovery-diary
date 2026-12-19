@@ -9,8 +9,7 @@ export const ZONE_TEXT: Record<Zone, { title: string; recommendation: string }> 
   },
   red: {
     title: 'Червона зона',
-    recommendation:
-      'Сьогодні день відпочинку. Якщо біль сильний або незвичний, звернися до свого реабілітолога.',
+    recommendation: 'Сьогодні день відпочинку. Якщо біль сильний або незвичний, звернися до свого реабілітолога.',
   },
 };
 

@@ -4,9 +4,11 @@ import { useAuth } from '../app/auth';
 import { db } from '../lib/firebase';
 import { useQueryData } from '../lib/hooks';
 import { Loading } from '../features/pwa/Loading';
+import { usePageTitle } from '../lib/usePageTitle';
 
 /** ЗАГЛУШКА «Прогрес»: кількість чек-інів за 30 днів (запит З-3). Графіки — Chart.js на кроці 3. */
 export function ProgressPage() {
+  usePageTitle('Прогрес');
   const { user, profile } = useAuth();
   const today = dayKey(new Date(), profile?.timeZone ?? 'Europe/Kyiv');
   const from = addDays(today, -29);

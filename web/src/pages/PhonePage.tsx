@@ -6,6 +6,7 @@ import { AuthShell } from '../features/auth/AuthShell';
 import { RedirectIfSignedIn } from '../features/auth/RedirectIfSignedIn';
 import { authErrorMessage } from '../features/auth/errors';
 import { CODE_LENGTH, RESEND_SECONDS, cleanCode, formatPhone, normalizePhone } from '../features/auth/phone';
+import { usePageTitle } from '../lib/usePageTitle';
 
 /**
  * Вхід за номером телефону: номер → код з SMS.
@@ -13,6 +14,7 @@ import { CODE_LENGTH, RESEND_SECONDS, cleanCode, formatPhone, normalizePhone } f
  * Невидима reCAPTCHA захищає від розсилки SMS ботами (в емуляторі не показується).
  */
 export function PhonePage() {
+  usePageTitle('Вхід за номером');
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -84,7 +86,11 @@ export function PhonePage() {
     <RedirectIfSignedIn>
       <AuthShell
         title="Вхід за номером"
-        subtitle={sentTo ? `Ми надіслали SMS з кодом на ${formatPhone(sentTo).replace(/ /g, "\u00A0")}` : 'Надішлемо SMS з кодом для входу'}
+        subtitle={
+          sentTo
+            ? `Ми надіслали SMS з кодом на ${formatPhone(sentTo).replace(/ /g, '\u00A0')}`
+            : 'Надішлемо SMS з кодом для входу'
+        }
       >
         {!sentTo ? (
           <form onSubmit={sendCode} className="stack" noValidate>
@@ -100,7 +106,11 @@ export function PhonePage() {
                 autoFocus
               />
             </label>
-            {error && <p className="error" role="alert">{error}</p>}
+            {error && (
+              <p className="error" role="alert">
+                {error}
+              </p>
+            )}
             <button type="submit" className="primary" disabled={busy || !phone.trim()}>
               {busy ? 'Надсилаємо…' : 'Отримати код'}
             </button>
@@ -119,7 +129,11 @@ export function PhonePage() {
                 autoFocus
               />
             </label>
-            {error && <p className="error" role="alert">{error}</p>}
+            {error && (
+              <p className="error" role="alert">
+                {error}
+              </p>
+            )}
             <button type="submit" className="primary" disabled={busy || code.length !== CODE_LENGTH}>
               {busy ? 'Перевіряємо…' : 'Увійти'}
             </button>
@@ -127,7 +141,12 @@ export function PhonePage() {
               <button type="button" className="link-button" onClick={changeNumber}>
                 Змінити номер
               </button>
-              <button type="button" className="link-button" onClick={() => sendCode()} disabled={busy || secondsLeft > 0}>
+              <button
+                type="button"
+                className="link-button"
+                onClick={() => sendCode()}
+                disabled={busy || secondsLeft > 0}
+              >
                 {secondsLeft > 0 ? `Надіслати ще раз (${secondsLeft} с)` : 'Надіслати ще раз'}
               </button>
             </div>

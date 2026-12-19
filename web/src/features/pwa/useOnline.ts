@@ -10,4 +10,9 @@ const subscribe = (cb: () => void) => {
 };
 
 /** true, поки браузер вважає, що є мережа. */
-export const useOnline = () => useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
+export const useOnline = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => navigator.onLine,
+    () => true,
+  );

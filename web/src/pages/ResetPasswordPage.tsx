@@ -6,9 +6,11 @@ import { AuthShell } from '../features/auth/AuthShell';
 import { EmailInput } from '../features/auth/EmailInput';
 import { authErrorMessage } from '../features/auth/errors';
 import { isEmail } from '../features/auth/validation';
+import { usePageTitle } from '../lib/usePageTitle';
 
 /** Відновлення пароля: лист із посиланням від Firebase. */
 export function ResetPasswordPage() {
+  usePageTitle('Відновлення пароля');
   const location = useLocation();
   const [email, setEmail] = useState((location.state as { email?: string } | null)?.email ?? '');
   const [sent, setSent] = useState(false);
@@ -39,8 +41,8 @@ export function ResetPasswordPage() {
       {sent ? (
         <>
           <p>
-            Якщо обліковий запис з поштою <b>{email.trim()}</b> існує, ми надіслали на неї лист із посиланням для
-            нового пароля. Перевір також папку «Спам».
+            Якщо обліковий запис з поштою <b>{email.trim()}</b> існує, ми надіслали на неї лист із посиланням для нового
+            пароля. Перевір також папку «Спам».
           </p>
           <Link to="/login" className="button primary">
             Повернутися до входу
@@ -50,7 +52,11 @@ export function ResetPasswordPage() {
         <form onSubmit={submit} className="stack" noValidate>
           <p className="muted">Введи пошту, з якою реєструвався обліковий запис, і ми надішлемо посилання.</p>
           <EmailInput value={email} onChange={setEmail} />
-          {error && <p className="error" role="alert">{error}</p>}
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
           <button type="submit" className="primary" disabled={busy || !email}>
             {busy ? 'Надсилаємо…' : 'Надіслати посилання'}
           </button>

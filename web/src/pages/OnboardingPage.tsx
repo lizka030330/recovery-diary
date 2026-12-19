@@ -6,9 +6,11 @@ import { CONSENT_VERSION, paths } from '@r5/shared';
 import { auth, db } from '../lib/firebase';
 import { useAuth } from '../app/auth';
 import { CONSENT_TEXT, DATA_SUMMARY, DISCLAIMER } from '../features/consent/texts';
+import { usePageTitle } from '../lib/usePageTitle';
 
 /** Дисклеймер і згода (ФВ-02, US-01). Галочка не стоїть за замовчуванням; без неї «Продовжити» неактивна. */
 export function OnboardingPage() {
+  usePageTitle('Згода');
   const { user, profile } = useAuth();
   const [checked, setChecked] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -46,7 +48,11 @@ export function OnboardingPage() {
       <Link to="/privacy" className="small-link">
         Детальніше про дані
       </Link>
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
       <button className="primary" disabled={!checked || busy} onClick={accept}>
         {busy ? 'Зберігаємо…' : 'Продовжити'}
       </button>

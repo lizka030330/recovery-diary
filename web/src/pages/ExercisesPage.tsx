@@ -4,9 +4,11 @@ import { useAuth } from '../app/auth';
 import { db } from '../lib/firebase';
 import { useQueryData } from '../lib/hooks';
 import { Loading } from '../features/pwa/Loading';
+import { usePageTitle } from '../lib/usePageTitle';
 
 /** ЗАГЛУШКА «Вправи»: список активних вправ (запит З-2). Екран будується на кроці 3. */
 export function ExercisesPage() {
+  usePageTitle('Вправи');
   const { user } = useAuth();
   const q = user
     ? query(collection(db, paths.exercises(user.uid)), where('archived', '==', false), orderBy('createdAt'))
@@ -22,7 +24,10 @@ export function ExercisesPage() {
         <ul className="list">
           {data.map((e) => (
             <li key={e.id}>
-              {e.name} <span className="muted">· {e.sets} × {e.amount}</span>
+              {e.name}{' '}
+              <span className="muted">
+                · {e.sets} × {e.amount}
+              </span>
             </li>
           ))}
         </ul>

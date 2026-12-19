@@ -8,21 +8,12 @@
       "source": "functions",
       "codebase": "default",
       "runtime": "nodejs22",
-      "ignore": [
-        "node_modules",
-        "src",
-        "*.local",
-        "tsconfig.json"
-      ]
+      "ignore": ["node_modules", "src", "*.local", "tsconfig.json"]
     }
   ],
   "hosting": {
     "public": "web/dist",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [
       {
         "source": "**",

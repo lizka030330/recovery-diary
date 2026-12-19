@@ -82,7 +82,11 @@ async function loadUser(u: SeedUser, n: number) {
       const entries = Object.fromEntries(
         Object.entries(d.log.entries).map(([k, { time, ...e }]) => [k, { ...e, doneAt: at(day, time) }]),
       );
-      batch.set(db.doc(paths.exerciseLog(u.uid, day)), { entries, planned: d.log.planned, updatedAt: at(day, '20:00') });
+      batch.set(db.doc(paths.exerciseLog(u.uid, day)), {
+        entries,
+        planned: d.log.planned,
+        updatedAt: at(day, '20:00'),
+      });
     }
   }
   // Дійсне посилання для перевірки режиму перегляду
@@ -102,4 +106,6 @@ for (const [i, u] of data.users.entries()) {
   const email = await loadUser(u, i + 1);
   console.log(`✓ ${email.padEnd(16)} ${u.title}`);
 }
-console.log(`\nГотово: ${data.users.length} користувачів, дані за ${shift(data.period.from)} … ${today}. Пароль: r5demo123`);
+console.log(
+  `\nГотово: ${data.users.length} користувачів, дані за ${shift(data.period.from)} … ${today}. Пароль: r5demo123`,
+);

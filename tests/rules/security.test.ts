@@ -21,7 +21,11 @@ async function seed() {
   await env.withSecurityRulesDisabled(async (ctx) => {
     const db = ctx.firestore();
     await setDoc(doc(db, `users/${OWNER}`), profile(true));
-    await setDoc(doc(db, `users/${OWNER}/exercises/ex1`), { ...newExercise(), createdAt: days(-5), updatedAt: days(-5) });
+    await setDoc(doc(db, `users/${OWNER}/exercises/ex1`), {
+      ...newExercise(),
+      createdAt: days(-5),
+      updatedAt: days(-5),
+    });
     await setDoc(doc(db, `users/${OWNER}/checkins/${DAY}`), { ...newCheckin(), updatedAt: days(0) });
     await setDoc(doc(db, `users/${OWNER}/exerciseLogs/${DAY}`), { ...newLog(), updatedAt: days(0) });
     await setDoc(doc(db, `users/${OWNER}/messages/${DAY}`), { text: 'Привіт', source: 'template', zone: 'yellow' });
@@ -153,7 +157,11 @@ describe('Т2. Правила безпеки Firestore', () => {
       setDoc(doc(db, `viewerGrants/${VIEWER}`), { token: 'valid', ownerUid: OWNER, createdAt: serverTimestamp() }),
     );
     await assertFails(
-      setDoc(doc(as(OTHER), `viewerGrants/${VIEWER}`), { token: 'valid', ownerUid: OWNER, createdAt: serverTimestamp() }),
+      setDoc(doc(as(OTHER), `viewerGrants/${VIEWER}`), {
+        token: 'valid',
+        ownerUid: OWNER,
+        createdAt: serverTimestamp(),
+      }),
     );
     await assertFails(
       setDoc(doc(as('v2'), 'viewerGrants/v2'), { token: 'valid', ownerUid: OTHER, createdAt: serverTimestamp() }),
@@ -177,7 +185,9 @@ describe('Т2. Правила безпеки Firestore', () => {
 
   it('ТБ-14: клієнт не записує повідомлення ШІ і лічильник aiUsage', async () => {
     const db = as(OWNER);
-    await assertFails(setDoc(doc(db, `users/${OWNER}/messages/2027-02-04`), { text: 'фейк', source: 'ai', zone: 'green' }));
+    await assertFails(
+      setDoc(doc(db, `users/${OWNER}/messages/2027-02-04`), { text: 'фейк', source: 'ai', zone: 'green' }),
+    );
     await assertFails(setDoc(doc(db, 'aiUsage/2027-02'), { count: 0 }));
     await assertFails(getDoc(doc(db, 'aiUsage/2027-02')));
   });
@@ -187,7 +197,9 @@ describe('Додаткові перевірки моделі даних', () => 
   it('профіль: створюється лише власником, згода ставиться з часом сервера', async () => {
     const db = as('newbie');
     const ref = doc(db, 'users/newbie');
-    await assertFails(setDoc(doc(db, 'users/someone'), { createdAt: serverTimestamp(), timeZone: 'Europe/Kyiv', consent: null }));
+    await assertFails(
+      setDoc(doc(db, 'users/someone'), { createdAt: serverTimestamp(), timeZone: 'Europe/Kyiv', consent: null }),
+    );
     await assertSucceeds(setDoc(ref, { createdAt: serverTimestamp(), timeZone: 'Europe/Kyiv', consent: null }));
     await assertSucceeds(updateDoc(ref, { consent: { version: '1.0', acceptedAt: serverTimestamp() } }));
     await assertFails(updateDoc(ref, { createdAt: serverTimestamp() }));
@@ -207,13 +219,17 @@ describe('Додаткові перевірки моделі даних', () => 
     await assertFails(setDoc(ref, newExercise({ days: [0] })));
     await assertFails(setDoc(ref, newExercise({ videoUrl: 'http://youtu.be/x' })));
     await assertFails(setDoc(ref, newExercise({ note: 'х'.repeat(501) })));
-    await assertSucceeds(setDoc(ref, newExercise({ note: 'Повільно', videoUrl: 'https://youtu.be/x', slots: ['any'], days: [1, 3, 5] })));
+    await assertSucceeds(
+      setDoc(ref, newExercise({ note: 'Повільно', videoUrl: 'https://youtu.be/x', slots: ['any'], days: [1, 3, 5] })),
+    );
   });
 
   it('вправа: архівування дозволене, а createdAt змінювати не можна', async () => {
     const db = as(OWNER);
     const ref = doc(db, `users/${OWNER}/exercises/ex1`);
-    await assertSucceeds(updateDoc(ref, { archived: true, archivedAt: serverTimestamp(), updatedAt: serverTimestamp() }));
+    await assertSucceeds(
+      updateDoc(ref, { archived: true, archivedAt: serverTimestamp(), updatedAt: serverTimestamp() }),
+    );
     await assertFails(updateDoc(ref, { createdAt: serverTimestamp(), updatedAt: serverTimestamp() }));
   });
 

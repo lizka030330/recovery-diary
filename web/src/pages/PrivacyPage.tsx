@@ -1,8 +1,10 @@
 import { useNavigate } from 'react-router';
 import { DATA_TABLE, NOT_COLLECTED } from '../features/consent/texts';
+import { usePageTitle } from '../lib/usePageTitle';
 
 /** «Як ми використовуємо дані» — відкривається з екрана згоди і з розділу «Ще». */
 export function PrivacyPage() {
+  usePageTitle('Як ми використовуємо дані');
   const navigate = useNavigate();
   return (
     <main className="screen privacy">

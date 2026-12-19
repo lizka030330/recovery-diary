@@ -10,6 +10,14 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Р5" />
     <title>Р5</title>
+    <script>
+      // Тема ставиться до завантаження застосунку, щоб не було спалаху світлого екрана.
+      try {
+        var t = localStorage.getItem('r5-theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

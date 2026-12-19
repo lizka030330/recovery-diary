@@ -14,13 +14,23 @@ describe('calcReadiness (конфігурація 0.1)', () => {
     expect(calcReadiness(c(2, 8, 7, 7))).toMatchObject({ readiness: 75, zone: 'green', painRule: false });
     expect(calcReadiness(c(4, 5, 5, 6))).toMatchObject({ readiness: 55, zone: 'yellow' });
     expect(calcReadiness(c(6, 3, 3, 4))).toMatchObject({ readiness: 35, zone: 'red' });
-    expect(calcReadiness(c(8, 9, 9, 9))).toMatchObject({ readiness: 73, baseZone: 'green', zone: 'red', painRule: true });
-    expect(calcReadiness(c(5, 8, 8, 9))).toMatchObject({ readiness: 75, baseZone: 'green', zone: 'yellow', painRule: true });
+    expect(calcReadiness(c(8, 9, 9, 9))).toMatchObject({
+      readiness: 73,
+      baseZone: 'green',
+      zone: 'red',
+      painRule: true,
+    });
+    expect(calcReadiness(c(5, 8, 8, 9))).toMatchObject({
+      readiness: 75,
+      baseZone: 'green',
+      zone: 'yellow',
+      painRule: true,
+    });
   });
 
   it('збільшення болю на 1 знижує рівень на 2,5', () => {
-    const a = 10 * 0.25 * ((10 - 2) + 6 + 6 + 6);
-    const b = 10 * 0.25 * ((10 - 3) + 6 + 6 + 6);
+    const a = 10 * 0.25 * (10 - 2 + 6 + 6 + 6);
+    const b = 10 * 0.25 * (10 - 3 + 6 + 6 + 6);
     expect(a - b).toBe(2.5);
   });
 

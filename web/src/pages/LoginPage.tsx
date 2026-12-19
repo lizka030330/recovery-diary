@@ -8,9 +8,11 @@ import { PasswordInput } from '../features/auth/PasswordInput';
 import { GoogleButton } from '../features/auth/GoogleButton';
 import { RedirectIfSignedIn } from '../features/auth/RedirectIfSignedIn';
 import { authErrorMessage } from '../features/auth/errors';
+import { usePageTitle } from '../lib/usePageTitle';
 
 /** Вхід (ФВ-01): пошта і пароль або Google. */
 export function LoginPage() {
+  usePageTitle('Вхід');
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -34,7 +36,17 @@ export function LoginPage() {
       <AuthShell title="Вхід" subtitle="Щоденник домашньої реабілітації">
         <GoogleButton onError={setError} />
         <Link to="/phone" className="button phone">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <rect x="6" y="2" width="12" height="20" rx="2.5" />
             <path d="M11 18h2" />
           </svg>
@@ -47,7 +59,11 @@ export function LoginPage() {
           <Link to="/reset-password" state={{ email }} className="small-link">
             Не пам’ятаю пароль
           </Link>
-          {error && <p className="error" role="alert">{error}</p>}
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
           <button type="submit" className="primary" disabled={busy || !email || !password}>
             {busy ? 'Входимо…' : 'Увійти'}
           </button>
