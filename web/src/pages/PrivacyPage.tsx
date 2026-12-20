@@ -8,31 +8,37 @@ export function PrivacyPage() {
   const navigate = useNavigate();
   return (
     <main className="screen privacy">
-      <button className="link back" onClick={() => navigate(-1)}>
-        ← Назад
-      </button>
-      <h1>Як ми використовуємо дані</h1>
-      <div className="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Що</th>
-              <th>Навіщо</th>
-              <th>Хто бачить</th>
-            </tr>
-          </thead>
-          <tbody>
-            {DATA_TABLE.map((r) => (
-              <tr key={r.what}>
-                <td>{r.what}</td>
-                <td>{r.why}</td>
-                <td>{r.who}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p>{NOT_COLLECTED}</p>
+      <header className="page-head">
+        <button type="button" className="back-arrow" aria-label="Назад" onClick={() => navigate(-1)}>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path
+              d="M15 5l-7 7 7 7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+        <h1>Як ми використовуємо дані</h1>
+      </header>
+      <ul className="privacy-list">
+        {DATA_TABLE.map((r) => (
+          <li key={r.what} className="card">
+            <h2>{r.what}</h2>
+            <p>
+              <span className="caps">Навіщо</span>
+              {r.why}
+            </p>
+            <p>
+              <span className="caps">Хто бачить</span>
+              {r.who}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="note-card">{NOT_COLLECTED}</p>
       <p className="muted">
         Дані зберігаються в Google Firebase (Європа). Видалити обліковий запис і всі дані можна в розділі «Ще».
       </p>

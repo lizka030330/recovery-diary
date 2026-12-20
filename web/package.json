@@ -11,6 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/unbounded": "^5.3.1",
     "@r5/shared": "^0.0.0",
     "firebase": "^13.5.1",
     "react": "^19.3.1",

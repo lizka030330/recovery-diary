@@ -16,6 +16,10 @@ import { NotFoundPage } from '../pages/NotFoundPage';
 import { ErrorPage } from '../pages/ErrorPage';
 import { PasswordPage } from '../pages/PasswordPage';
 import { AboutPage } from '../pages/AboutPage';
+import { MyExercisesPage } from '../pages/MyExercisesPage';
+import { ExerciseNewPage } from '../pages/ExerciseNewPage';
+import { ExerciseEditPage } from '../pages/ExerciseEditPage';
+import { ExerciseViewPage } from '../pages/ExerciseViewPage';
 
 /** Маршрути з документа «Архітектура і стек», розділ 3. */
 export const router = createBrowserRouter([
@@ -45,6 +49,10 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <HomePage /> },
           { path: 'exercises', element: <ExercisesPage /> },
+          { path: 'exercises/my', element: <MyExercisesPage /> },
+          { path: 'exercises/new', element: <ExerciseNewPage /> },
+          { path: 'exercises/:id', element: <ExerciseViewPage /> },
+          { path: 'exercises/:id/edit', element: <ExerciseEditPage /> },
           { path: 'progress', element: <ProgressPage /> },
           { path: 'more', element: <MorePage /> },
           { path: 'more/password', element: <PasswordPage /> },

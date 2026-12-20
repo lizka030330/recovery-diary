@@ -11,6 +11,23 @@ import { usePageTitle } from '../lib/usePageTitle';
 
 const THEMES = Object.keys(THEME_LABELS) as ThemeChoice[];
 
+function Chevron() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--muted)"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 /** «Ще»: обліковий запис, вигляд, застосунок, вихід. */
 export function MorePage() {
   usePageTitle('Ще');
@@ -30,15 +47,17 @@ export function MorePage() {
     <section className="stack more">
       <h1>Ще</h1>
 
-      <h2 className="section-title">Обліковий запис</h2>
-      <div className="card">
-        <div className="account">{user?.email ?? (user?.phoneNumber && formatPhone(user.phoneNumber))}</div>
-        <div className="muted small">{method}</div>
+      <div className="profile-card">
+        <strong>{user?.email ?? (user?.phoneNumber && formatPhone(user.phoneNumber))}</strong>
+        <span className="muted small">{method}</span>
       </div>
       {hasPassword && (
-        <Link to="/more/password" className="row-link">
-          Змінити пароль <span aria-hidden="true">›</span>
-        </Link>
+        <nav className="menu-list" aria-label="Обліковий запис">
+          <Link to="/more/password">
+            <span>Змінити пароль</span>
+            <Chevron />
+          </Link>
+        </nav>
       )}
 
       <h2 className="section-title" id="theme-title">
@@ -61,15 +80,25 @@ export function MorePage() {
 
       <h2 className="section-title">Застосунок</h2>
       <InstallCard />
-      <Link to="/more/about" className="row-link">
-        Про застосунок <span aria-hidden="true">›</span>
-      </Link>
-      <Link to="/privacy" className="row-link">
-        Як ми використовуємо дані <span aria-hidden="true">›</span>
-      </Link>
+      <nav className="menu-list" aria-label="Застосунок">
+        <Link to="/privacy">
+          <span>
+            Конфіденційність
+            <span className="sub">Як ми використовуємо дані</span>
+          </span>
+          <Chevron />
+        </Link>
+        <Link to="/more/about">
+          <span>
+            Про застосунок
+            <span className="sub">Версія, дисклеймер</span>
+          </span>
+          <Chevron />
+        </Link>
+      </nav>
       <p className="placeholder">[Посилання для реабілітолога і близьких · Нагадування · Видалити мої дані]</p>
 
-      <button className="danger-outline" onClick={() => setAskLogout(true)}>
+      <button className="logout" onClick={() => setAskLogout(true)}>
         Вийти
       </button>
       <ConfirmDialog

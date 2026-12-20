@@ -35,12 +35,16 @@ export function OnboardingPage() {
   return (
     <main className="screen narrow onboarding">
       <h1>Перш ніж почати</h1>
-      <section className="card">
+      <section className="card" aria-labelledby="c-disclaimer">
+        <h2 id="c-disclaimer">Я щоденник, а не лікар</h2>
         {DISCLAIMER.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </section>
-      <p className="muted">{DATA_SUMMARY}</p>
+      <section className="card" aria-labelledby="c-data">
+        <h2 id="c-data">Твої дані — твої</h2>
+        <p>{DATA_SUMMARY}</p>
+      </section>
       <label className="consent">
         <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} />
         <span>{CONSENT_TEXT}</span>
@@ -54,8 +58,9 @@ export function OnboardingPage() {
         </p>
       )}
       <button className="primary" disabled={!checked || busy} onClick={accept}>
-        {busy ? 'Зберігаємо…' : 'Продовжити'}
+        {busy ? 'Зберігаємо…' : 'Почати шлях'}
       </button>
+      {!checked && <p className="muted small center-text">Познач згоду, щоб продовжити</p>}
       <button className="link" onClick={() => signOut(auth)}>
         Вийти
       </button>
