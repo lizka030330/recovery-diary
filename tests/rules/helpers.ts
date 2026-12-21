@@ -58,9 +58,16 @@ export const newCheckin = (over: Record<string, unknown> = {}) => ({
 
 export const newLog = () => ({
   entries: {
-    ex1_morning: { exerciseId: 'ex1', name: 'Присідання', slot: 'morning', rating: 'normal', doneAt: Timestamp.now() },
+    ex1_morning: {
+      exerciseId: 'ex1',
+      name: 'Присідання',
+      slot: 'morning',
+      rating: 'normal',
+      doneAt: serverTimestamp(),
+    },
   },
   planned: 2,
+  lastKey: 'ex1_morning',
   updatedAt: serverTimestamp(),
 });
 

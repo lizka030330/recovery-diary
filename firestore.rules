@@ -89,11 +89,31 @@ service cloud.firestore {
         && d.updatedAt == request.time;
     }
 
+    // Одна відмітка «Виконано»: ключ = "{exerciseId}_{slot}", оцінка зі списку, час — серверний.
+    function validLogEntry(e, k) {
+      return e is map
+        && e.keys().hasOnly(['exerciseId', 'name', 'slot', 'rating', 'doneAt'])
+        && e.keys().hasAll(['exerciseId', 'name', 'slot', 'rating', 'doneAt'])
+        && e.exerciseId is string && e.exerciseId.size() >= 1 && e.exerciseId.size() <= 128
+        && e.name is string && e.name.size() >= 1 && e.name.size() <= 80
+        && e.slot in ['any', 'morning', 'evening']
+        && e.rating in ['easy', 'normal', 'painful']
+        && k == e.exerciseId + '_' + e.slot
+        && e.doneAt == request.time;
+    }
+
+    // Кожен запис змінює рівно одну відмітку, названу в lastKey (додати, змінити оцінку або скасувати),
+    // тож кожна відмітка в документі колись пройшла перевірку validLogEntry.
     function validExerciseLog(d) {
-      return d.keys().hasOnly(['entries', 'planned', 'updatedAt'])
-        && d.keys().hasAll(['entries', 'planned', 'updatedAt'])
+      let before = resource == null ? {} : resource.data.entries;
+      let changedKeys = d.entries.diff(before).affectedKeys();
+      return d.keys().hasOnly(['entries', 'planned', 'lastKey', 'updatedAt'])
+        && d.keys().hasAll(['entries', 'planned', 'lastKey', 'updatedAt'])
         && d.entries is map && d.entries.size() <= 60
         && d.planned is int && d.planned >= 0 && d.planned <= 60
+        && d.lastKey is string && d.lastKey.size() <= 140
+        && changedKeys.hasOnly([d.lastKey])
+        && (!(d.lastKey in d.entries) || validLogEntry(d.entries[d.lastKey], d.lastKey))
         && d.updatedAt == request.time;
     }
 

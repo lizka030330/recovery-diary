@@ -67,6 +67,8 @@ export interface ExerciseLogEntry<T = Date> {
 export interface ExerciseLog<T = Date> {
   entries: Record<string, ExerciseLogEntry<T>>;
   planned: number;
+  /** Ключ відмітки, зміненої останнім записом (правила перевіряють саме її). */
+  lastKey?: string;
   updatedAt: T;
 }
 

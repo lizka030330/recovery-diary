@@ -3,6 +3,7 @@ import { assertFails, assertSucceeds, type RulesTestEnvironment } from '@firebas
 import {
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
   getDocs,
@@ -270,5 +271,60 @@ describe('Додаткові перевірки моделі даних', () => 
 
   it('чек-ін не видаляється клієнтом', async () => {
     await assertFails(deleteDoc(doc(as(OWNER), `users/${OWNER}/checkins/${DAY}`)));
+  });
+  it('відмітки: «Виконано» з оцінкою, зміна оцінки і скасування так, як пише застосунок', async () => {
+    const ref = doc(as(OWNER), `users/${OWNER}/exerciseLogs/${DAY}`);
+    const mark = (rating: string) =>
+      setDoc(
+        ref,
+        {
+          entries: {
+            ex1_evening: { exerciseId: 'ex1', name: 'Присідання', slot: 'evening', rating, doneAt: serverTimestamp() },
+          },
+          planned: 2,
+          lastKey: 'ex1_evening',
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true },
+      );
+    await assertSucceeds(mark('easy'));
+    await assertSucceeds(mark('painful'));
+    await assertSucceeds(
+      updateDoc(ref, { 'entries.ex1_evening': deleteField(), planned: 2, updatedAt: serverTimestamp() }),
+    );
+    await assertFails(updateDoc(ref, { 'entries.ex1_morning': deleteField(), planned: 2 }));
+    await assertFails(updateDoc(ref, { planned: 99, updatedAt: serverTimestamp() }));
+  });
+
+  it('відмітки: інший користувач не відмічає і не скасовує чужі', async () => {
+    const ref = doc(as(OTHER), `users/${OWNER}/exerciseLogs/${DAY}`);
+    await assertFails(
+      updateDoc(ref, { 'entries.ex1_morning': deleteField(), planned: 2, updatedAt: serverTimestamp() }),
+    );
+    await assertFails(setDoc(ref, newLog(), { merge: true }));
+  });
+  it('відмітки: база відхиляє неправильну оцінку, чужий ключ, кілька відміток за раз і свій час', async () => {
+    const ref = doc(as(OWNER), `users/${OWNER}/exerciseLogs/${DAY}`);
+    const entry = (over: Record<string, unknown> = {}) => ({
+      exerciseId: 'ex1',
+      name: 'Присідання',
+      slot: 'evening',
+      rating: 'easy',
+      doneAt: serverTimestamp(),
+      ...over,
+    });
+    const write = (entries: Record<string, unknown>, lastKey: string) =>
+      setDoc(ref, { entries, planned: 2, lastKey, updatedAt: serverTimestamp() }, { merge: true });
+    await assertFails(write({ ex1_evening: entry({ rating: 'super' }) }, 'ex1_evening'));
+    await assertFails(write({ ex1_evening: entry({ slot: 'night' }) }, 'ex1_evening'));
+    await assertFails(write({ ex1_any: entry() }, 'ex1_any'));
+    await assertFails(write({ ex1_evening: entry({ doneAt: days(-3) }) }, 'ex1_evening'));
+    await assertFails(write({ ex1_evening: entry({ extra: 1 }) }, 'ex1_evening'));
+    await assertFails(write({ ex1_evening: entry({ name: '' }) }, 'ex1_evening'));
+    await assertFails(write({ ex1_evening: entry() }, 'ex1_morning'));
+    await assertFails(
+      write({ ex1_evening: entry(), ex2_any: entry({ exerciseId: 'ex2', slot: 'any' }) }, 'ex1_evening'),
+    );
+    await assertSucceeds(write({ ex1_evening: entry() }, 'ex1_evening'));
   });
 });
