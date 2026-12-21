@@ -6,3 +6,5 @@ coverage
 package-lock.json
 seed/data
 *.log
+playwright-report
+test-results
